@@ -17,7 +17,7 @@ if (!SPREADSHEET_ID) {
   console.error("WARNING: SPREADSHEET_ID environment variable is not defined!");
 }
 
-app.use(cors());
+app.use(cors({ exposedHeaders: ['X-Renewed-Token'] }));
 app.use(express.json());
 
 // --- Private Key Formatter for flattened GCP Environment Keys ---
@@ -324,6 +324,7 @@ class GoogleSheetsDb {
         this.inFlight.set(name, batchPromise.then(() => this.cache.get(name)?.data || []));
       });
 
+      const fetchStartTime = Date.now();
       const executeFetch = (async () => {
         try {
           const ranges = genuinelyUnfetched.map(name => `${name}!A1:Z`);
@@ -337,8 +338,13 @@ class GoogleSheetsDb {
             const vr = valueRanges[index];
             const rows = (vr && vr.values) ? vr.values : [];
             if (!rows || rows.length < 2) {
-              this.cache.set(sheetName, { data: [], timestamp: Date.now() });
-              results[sheetName] = [];
+              const current = this.cache.get(sheetName);
+              if (!current || !current.lastMutated || current.lastMutated <= fetchStartTime) {
+                this.cache.set(sheetName, { data: [], timestamp: Date.now(), lastMutated: 0 });
+                results[sheetName] = [];
+              } else {
+                results[sheetName] = JSON.parse(JSON.stringify(current.data));
+              }
               return;
             }
 
@@ -356,8 +362,15 @@ class GoogleSheetsDb {
               return obj;
             });
 
-            this.cache.set(sheetName, { data: parsed, timestamp: Date.now() });
-            results[sheetName] = JSON.parse(JSON.stringify(parsed));
+            // Prevent ghost cache race condition: Only overwrite cache if no write occurred while fetch was in-flight
+            const current = this.cache.get(sheetName);
+            if (!current || !current.lastMutated || current.lastMutated <= fetchStartTime) {
+              this.cache.set(sheetName, { data: parsed, timestamp: Date.now(), lastMutated: 0 });
+              results[sheetName] = JSON.parse(JSON.stringify(parsed));
+            } else {
+              // Retain mutations made while fetch was in-flight
+              results[sheetName] = JSON.parse(JSON.stringify(current.data));
+            }
           });
           resolvePromise();
         } catch (e) {
@@ -383,7 +396,6 @@ class GoogleSheetsDb {
   }
 
   async appendRow(sheetName, headers, rowObj) {
-    this.invalidateCache(sheetName);
     if (this.useFallback) {
       if (!this.fallbackDb[sheetName]) this.fallbackDb[sheetName] = [];
       const _rowNum = this.fallbackDb[sheetName].length + 2;
@@ -392,6 +404,19 @@ class GoogleSheetsDb {
       this.saveFallback();
       return;
     }
+
+    // Direct in-memory cache update: avoids 429 quota exhaustion on re-fetch and prevents ghost-cache race
+    let assignedRowNum = rowObj._rowNum;
+    if (this.cache.has(sheetName)) {
+      const cached = this.cache.get(sheetName);
+      if (!assignedRowNum) {
+        assignedRowNum = cached.data.length > 0 ? (Math.max(...cached.data.map(d => d._rowNum || 0)) + 1) : 2;
+      }
+      cached.data.push({ ...rowObj, _rowNum: assignedRowNum });
+      cached.timestamp = Date.now();
+      cached.lastMutated = Date.now();
+    }
+
     try {
       const values = headers.map(h => {
         const key = h.charAt(0).toLowerCase() + h.slice(1);
@@ -405,12 +430,12 @@ class GoogleSheetsDb {
       }));
     } catch (e) {
       console.error(`Error appending to sheet ${sheetName}:`, e.message);
+      this.invalidateCache(sheetName);
       throw e;
     }
   }
 
   async appendRows(sheetName, headers, rowObjects) {
-    this.invalidateCache(sheetName);
     if (this.useFallback) {
       if (!this.fallbackDb[sheetName]) this.fallbackDb[sheetName] = [];
       rowObjects.forEach(rowObj => {
@@ -421,6 +446,19 @@ class GoogleSheetsDb {
       this.saveFallback();
       return;
     }
+
+    // Direct in-memory cache update for batches
+    if (this.cache.has(sheetName)) {
+      const cached = this.cache.get(sheetName);
+      let startRowNum = cached.data.length > 0 ? (Math.max(...cached.data.map(d => d._rowNum || 0)) + 1) : 2;
+      rowObjects.forEach(rowObj => {
+        const copy = { ...rowObj, _rowNum: rowObj._rowNum || startRowNum++ };
+        cached.data.push(copy);
+      });
+      cached.timestamp = Date.now();
+      cached.lastMutated = Date.now();
+    }
+
     try {
       const allValues = rowObjects.map(rowObj => {
         return headers.map(h => {
@@ -436,12 +474,12 @@ class GoogleSheetsDb {
       }));
     } catch (e) {
       console.error(`Error appending multiple rows to sheet ${sheetName}:`, e.message);
+      this.invalidateCache(sheetName);
       throw e;
     }
   }
 
   async updateRow(sheetName, headers, rowNum, rowObj) {
-    this.invalidateCache(sheetName);
     if (this.useFallback) {
       const list = this.fallbackDb[sheetName] || [];
       const idx = list.findIndex(r => r._rowNum === rowNum);
@@ -451,6 +489,18 @@ class GoogleSheetsDb {
       }
       return;
     }
+
+    // Direct in-memory cache update
+    if (this.cache.has(sheetName)) {
+      const cached = this.cache.get(sheetName);
+      const idx = cached.data.findIndex(r => r._rowNum === rowNum);
+      if (idx !== -1) {
+        cached.data[idx] = { ...cached.data[idx], ...rowObj };
+      }
+      cached.timestamp = Date.now();
+      cached.lastMutated = Date.now();
+    }
+
     try {
       const values = headers.map(h => {
         const key = h.charAt(0).toLowerCase() + h.slice(1);
@@ -464,12 +514,12 @@ class GoogleSheetsDb {
       }));
     } catch (e) {
       console.error(`Error updating row ${rowNum} in sheet ${sheetName}:`, e.message);
+      this.invalidateCache(sheetName);
       throw e;
     }
   }
 
   async deleteRow(sheetName, rowNum) {
-    this.invalidateCache(sheetName);
     if (this.useFallback) {
       let list = this.fallbackDb[sheetName] || [];
       list = list.filter(r => r._rowNum !== rowNum);
@@ -481,6 +531,15 @@ class GoogleSheetsDb {
       this.saveFallback();
       return;
     }
+
+    // Direct in-memory cache update
+    if (this.cache.has(sheetName)) {
+      const cached = this.cache.get(sheetName);
+      cached.data = cached.data.filter(r => r._rowNum !== rowNum);
+      cached.timestamp = Date.now();
+      cached.lastMutated = Date.now();
+    }
+
     try {
       const ssMeta = await this.withRetry(() => this.sheets.spreadsheets.get({ spreadsheetId: this.spreadsheetId }));
       const sheet = ssMeta.data.sheets.find(s => s.properties.title === sheetName);
@@ -506,6 +565,7 @@ class GoogleSheetsDb {
       }));
     } catch (e) {
       console.error(`Error deleting row ${rowNum} in sheet ${sheetName}:`, e.message);
+      this.invalidateCache(sheetName);
       throw e;
     }
   }
@@ -590,11 +650,31 @@ function verifyPassword(password, stored) {
 function authMiddleware(req, res, next) {
   const authHeader = req.headers['authorization'];
   const token = authHeader && authHeader.split(' ')[1];
-  if (!token) return res.status(401).json({ message: 'Authorization required' });
+  if (!token) return res.status(401).json({ message: 'Authorization required', code: 'UNAUTHORIZED' });
 
   jwt.verify(token, JWT_SECRET, (err, decoded) => {
-    if (err) return res.status(403).json({ message: 'Invalid or expired session' });
+    if (err) {
+      return res.status(401).json({ message: 'Invalid or expired session. Please log in again.', code: 'TOKEN_EXPIRED' });
+    }
     req.user = decoded;
+
+    // Sliding session auto-renewal: If token has less than 2 days remaining, provide a fresh 7-day token
+    try {
+      const nowSeconds = Math.floor(Date.now() / 1000);
+      if (decoded.exp && (decoded.exp - nowSeconds) < 2 * 24 * 3600) {
+        const payload = {
+          email: decoded.email,
+          role: decoded.role,
+          name: decoded.name,
+          ...(decoded.studentId ? { studentId: decoded.studentId } : {})
+        };
+        const renewedToken = jwt.sign(payload, JWT_SECRET, { expiresIn: '7d' });
+        res.setHeader('X-Renewed-Token', renewedToken);
+      }
+    } catch (renewErr) {
+      // Non-critical background renewal failure
+    }
+
     next();
   });
 }

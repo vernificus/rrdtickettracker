@@ -42,6 +42,13 @@ const api = {
           ...options,
           headers
         });
+
+        // Retry on transient throttling (429) or temporary gateway unavailability (502, 503, 504)
+        if ((res.status === 429 || res.status === 502 || res.status === 503 || res.status === 504) && attempt < retries) {
+          await new Promise(r => setTimeout(r, Math.min(3000, 800 * Math.pow(2, attempt))));
+          continue;
+        }
+
         break;
       } catch (netErr) {
         if (attempt < retries) {
@@ -56,6 +63,12 @@ const api = {
       }
     }
 
+    // Capture renewed sliding session token if provided by server
+    const renewedToken = res.headers.get('x-renewed-token');
+    if (renewedToken && renewedToken !== this.token) {
+      this.setToken(renewedToken);
+    }
+
     const contentType = res.headers.get('content-type') || '';
     const text = await res.text();
 
@@ -66,6 +79,15 @@ const api = {
       try { errData = JSON.parse(text); } catch (e) {}
       const error = new Error(errData.message || `API error (${res.status})`);
       error.status = res.status;
+      error.code = errData.code;
+
+      // Handle 401 Unauthorized or 403 Session Expired globally
+      const isAuthExpired = res.status === 401 || (res.status === 403 && errData.message && errData.message.toLowerCase().includes('expired'));
+      if (isAuthExpired && this.token) {
+        error.isAuthError = true;
+        window.dispatchEvent(new CustomEvent('app-auth-expired', { detail: { message: errData.message || 'Your session has expired. Please log in again.' } }));
+      }
+
       throw error;
     }
 
@@ -416,6 +438,23 @@ export default function App() {
     return () => window.removeEventListener('app-update-available', handleUpdate);
   }, []);
 
+  // Listen for global auth session expiration
+  useEffect(() => {
+    const handleAuthExpired = (event) => {
+      api.setToken(null);
+      try {
+        localStorage.removeItem('rrd_profile');
+        localStorage.removeItem('rrd_role');
+      } catch (err) {}
+      setProfile(null);
+      setRole(null);
+      setStudentData(null);
+      showToast(event.detail?.message || "Your session has expired. Please log in again.");
+    };
+    window.addEventListener('app-auth-expired', handleAuthExpired);
+    return () => window.removeEventListener('app-auth-expired', handleAuthExpired);
+  }, []);
+
   // Teacher Data State
   const [tickets, setTickets] = useState([]);
   const [students, setStudents] = useState([]);
@@ -583,8 +622,8 @@ export default function App() {
         }
       } catch (e) {
         console.error("Session check/data load error:", e);
-        // Only clear session if server explicitly returns 401 Unauthorized (expired/invalid JWT)
-        const isAuthError = e.status === 401;
+        // Clear session if server returns 401 Unauthorized or 403 (expired/invalid JWT)
+        const isAuthError = e.status === 401 || e.status === 403 || e.isAuthError;
 
         if (isAuthError) {
           api.setToken(null);
@@ -621,27 +660,32 @@ export default function App() {
     return () => window.removeEventListener('online', handleOnline);
   }, [refreshTrigger]);
 
-  // Automatic Live Data Sync (Visibility wake-up & 60-second periodic background poll)
+  // Automatic Live Data Sync (Visibility wake-up & 120-second periodic background poll)
   useEffect(() => {
     if (!api.token) return;
 
-    // 1. Sync immediately when teacher wakes iPad or switches back to app
+    // 1. Debounced sync when teacher wakes iPad or switches back to app (prevents dual visibility+focus burst)
+    let wakeTimer = null;
     const handleWake = () => {
       if (document.visibilityState === 'visible' && api.token) {
-        setRefreshTrigger(prev => prev + 1);
+        if (wakeTimer) clearTimeout(wakeTimer);
+        wakeTimer = setTimeout(() => {
+          setRefreshTrigger(prev => prev + 1);
+        }, 600);
       }
     };
     document.addEventListener('visibilitychange', handleWake);
     window.addEventListener('focus', handleWake);
 
-    // 2. Quiet periodic poll every 60 seconds while app is active
+    // 2. Quiet periodic poll every 120 seconds while app is active (protects Google Sheets API quota)
     const pollInterval = setInterval(() => {
       if (document.visibilityState === 'visible' && api.token) {
         setRefreshTrigger(prev => prev + 1);
       }
-    }, 60000);
+    }, 120000);
 
     return () => {
+      if (wakeTimer) clearTimeout(wakeTimer);
       document.removeEventListener('visibilitychange', handleWake);
       window.removeEventListener('focus', handleWake);
       clearInterval(pollInterval);
