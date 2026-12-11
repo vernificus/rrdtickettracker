@@ -17,7 +17,7 @@ try {
     localStorage.removeItem('token');
   }
   localStorage.removeItem('rrd_client_db');
-} catch (e) {}
+} catch (e) { }
 
 const api = {
   token: localStorage.getItem('token'),
@@ -76,7 +76,7 @@ const api = {
 
     if (!res.ok) {
       let errData = {};
-      try { errData = JSON.parse(text); } catch (e) {}
+      try { errData = JSON.parse(text); } catch (e) { }
       const error = new Error(errData.message || `API error (${res.status})`);
       error.status = res.status;
       error.code = errData.code;
@@ -445,7 +445,7 @@ export default function App() {
       try {
         localStorage.removeItem('rrd_profile');
         localStorage.removeItem('rrd_role');
-      } catch (err) {}
+      } catch (err) { }
       setProfile(null);
       setRole(null);
       setStudentData(null);
@@ -603,7 +603,7 @@ export default function App() {
           localStorage.setItem('rrd_profile', JSON.stringify(data.profile));
           localStorage.setItem('rrd_role', data.role);
           if (data.profile?.email) localStorage.setItem('user_email', data.profile.email);
-        } catch (err) {}
+        } catch (err) { }
         setInitialError(null);
         if (data.role === 'student') {
           setStudentData(data);
@@ -630,7 +630,7 @@ export default function App() {
           try {
             localStorage.removeItem('rrd_profile');
             localStorage.removeItem('rrd_role');
-          } catch (err) {}
+          } catch (err) { }
           setProfile(null);
           setRole(null);
           setStudentData(null);
@@ -697,7 +697,7 @@ export default function App() {
     const uids = new Set([profile?.email].filter(Boolean));
     const myName = (profile?.name || '').trim().toLowerCase();
     const myEmail = (profile?.email || '').trim().toLowerCase();
-    
+
     let myCo = [];
     try {
       if (Array.isArray(profile?.coTaughtHomerooms)) {
@@ -754,7 +754,7 @@ export default function App() {
     try {
       localStorage.removeItem('rrd_profile');
       localStorage.removeItem('rrd_role');
-    } catch (e) {}
+    } catch (e) { }
     setProfile(null);
     setRole(null);
     setStudentData(null);
@@ -805,8 +805,8 @@ export default function App() {
     return (
       <>
         {appUpdateAvailable && (
-          <div 
-            role="alert" 
+          <div
+            role="alert"
             aria-live="assertive"
             className="fixed top-3 left-1/2 -translate-x-1/2 z-[9999] bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 text-emerald-950 px-4 py-2.5 rounded-2xl shadow-2xl border-2 border-emerald-950 flex items-center gap-3 animate-bounce"
           >
@@ -829,19 +829,19 @@ export default function App() {
           Skip to Main Content
         </a>
         <div aria-live="polite" aria-atomic="true" className="sr-only">{ariaAnnouncement}</div>
-        <Login 
+        <Login
           onLoginSuccess={(prof, token) => {
             api.setToken(token);
             try {
               localStorage.setItem('rrd_profile', JSON.stringify(prof));
               localStorage.setItem('rrd_role', prof.role);
               if (prof.email) localStorage.setItem('user_email', prof.email);
-            } catch (err) {}
+            } catch (err) { }
             setProfile(prof);
             setRole(prof.role);
             setRefreshTrigger(prev => prev + 1);
-          }} 
-          showToast={showToast} 
+          }}
+          showToast={showToast}
           onOpenAccessibility={() => setShowAccessibilityModal(true)}
           onOpenInstall={() => setShowInstallModal(true)}
           isStandalone={isStandalone}
@@ -873,8 +873,8 @@ export default function App() {
     return (
       <>
         {appUpdateAvailable && (
-          <div 
-            role="alert" 
+          <div
+            role="alert"
             aria-live="assertive"
             className="fixed top-3 left-1/2 -translate-x-1/2 z-[9999] bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 text-emerald-950 px-4 py-2.5 rounded-2xl shadow-2xl border-2 border-emerald-950 flex items-center gap-3 animate-bounce"
           >
@@ -897,16 +897,16 @@ export default function App() {
           Skip to Main Content
         </a>
         <div aria-live="polite" aria-atomic="true" className="sr-only">{ariaAnnouncement}</div>
-        <StudentDashboard 
-          studentData={studentData} 
-          onSignOut={handleSignOut} 
+        <StudentDashboard
+          studentData={studentData}
+          onSignOut={handleSignOut}
           onOpenAccessibility={() => setShowAccessibilityModal(true)}
           onOpenInstall={() => setShowInstallModal(true)}
           isStandalone={isStandalone}
           onSync={() => setRefreshTrigger(prev => prev + 1)}
           isSyncing={isSyncing}
         />
-        <AppFooter 
+        <AppFooter
           onOpenAccessibility={() => setShowAccessibilityModal(true)}
           onOpenInstall={() => setShowInstallModal(true)}
           isStandalone={isStandalone}
@@ -969,8 +969,8 @@ export default function App() {
   return (
     <div className="min-h-screen bg-gray-100 flex flex-col font-sans text-gray-800">
       {appUpdateAvailable && (
-        <div 
-          role="alert" 
+        <div
+          role="alert"
           aria-live="assertive"
           className="fixed top-3 left-1/2 -translate-x-1/2 z-[9999] bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 text-emerald-950 px-4 py-2.5 rounded-2xl shadow-2xl border-2 border-emerald-950 flex items-center gap-3 animate-bounce"
         >
@@ -996,15 +996,15 @@ export default function App() {
 
       <div aria-live="polite" aria-atomic="true" className="sr-only">{ariaAnnouncement}</div>
 
-      <Navbar 
-        profile={profile} 
-        tickets={tickets} 
-        onSignOut={handleSignOut} 
-        onRoleSwitch={() => { setNewRole(role); setShowRoleSwitch(true); }} 
-        onHelp={() => setShowHelp(true)} 
-        activeView={activeView} 
-        setActiveView={setActiveView} 
-        onChangePassword={() => setShowChangePassword(true)} 
+      <Navbar
+        profile={profile}
+        tickets={tickets}
+        onSignOut={handleSignOut}
+        onRoleSwitch={() => { setNewRole(role); setShowRoleSwitch(true); }}
+        onHelp={() => setShowHelp(true)}
+        activeView={activeView}
+        setActiveView={setActiveView}
+        onChangePassword={() => setShowChangePassword(true)}
         onOpenAccessibility={() => setShowAccessibilityModal(true)}
         onOpenInstall={() => setShowInstallModal(true)}
         isStandalone={isStandalone}
@@ -1041,7 +1041,7 @@ export default function App() {
         )}
       </main>
 
-      <AppFooter 
+      <AppFooter
         onOpenAccessibility={() => setShowAccessibilityModal(true)}
         onOpenInstall={() => setShowInstallModal(true)}
         isStandalone={isStandalone}
@@ -1049,7 +1049,7 @@ export default function App() {
 
       {/* Role Switch Modal */}
       {showRoleSwitch && (
-        <div 
+        <div
           className="fixed inset-0 bg-navy-950/40 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-fade-in"
           role="dialog"
           aria-modal="true"
@@ -1332,11 +1332,11 @@ const getDisplayCardNameSizeClass = (name) => {
 };
 
 // --- Student Ticket Card (Inline ticket giving) ---
-function StudentTicketCard({ student, onGiveTicket, isSubmitting, submittingFor, balances, onSpend, students = [], onEditStudent, isAbsent, onToggleAbsent, tickets = [], teacherEmail, isMultiSelectMode, isSelected, onToggleSelect, showHomeroomBadge = false }) {
+function StudentTicketCard({ student, onGiveTicket, onGiveBonusTickets, bonusLabel, isSubmitting, submittingFor, balances, onSpend, students = [], onEditStudent, isAbsent, onToggleAbsent, tickets = [], teacherEmail, isMultiSelectMode, isSelected, onToggleSelect, showHomeroomBadge = false }) {
   const bal = balances[student] || { earned: 0, spent: 0, Respectful: 0, Responsible: 0, Determined: 0 };
   const spendable = Math.max(0, bal.earned - bal.spent);
   const isBusy = isSubmitting && submittingFor === student;
-  
+
   const studentObj = students.find(s => s.name === student);
 
   // Calculate only tickets given by THIS teacher (if teacherEmail is provided)
@@ -1477,6 +1477,19 @@ function StudentTicketCard({ student, onGiveTicket, isSubmitting, submittingFor,
         >
           {isBusy ? '...' : 'Determined Ticket'}
         </button>
+        {onGiveBonusTickets && bonusLabel && (
+          <div className="border-t border-gray-100 pt-1.5 mt-0.5">
+            <button
+              disabled={isBusy || isAbsent}
+              onClick={() => onGiveBonusTickets(student)}
+              type="button"
+              title="Award 5 Responsible tickets in one click"
+              className="w-full py-1.5 px-2 bg-gradient-to-r from-amber-100 to-emerald-100 hover:from-amber-200 hover:to-emerald-200 border border-amber-300 text-emerald-950 rounded-xl font-extrabold text-[11px] transition disabled:opacity-40 cursor-pointer shadow-2xs"
+            >
+              {isBusy ? '...' : bonusLabel}
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -1891,7 +1904,7 @@ function ClassDisplayMode({ className, students, balances, classGoals = [], gold
                     <Crown className="w-3.5 h-3.5 fill-current text-amber-955" />
                   </div>
                 )}
-                
+
                 <span
                   className={`font-display font-black text-navy-950 text-left group-hover:text-brand-600 transition leading-tight break-words [overflow-wrap:anywhere] [word-break:break-word] ${getDisplayCardNameSizeClass(student)}`}
                   title={student}
@@ -1916,9 +1929,8 @@ function ClassDisplayMode({ className, students, balances, classGoals = [], gold
               <span className="text-xs font-bold text-gray-400 uppercase tracking-wider block mb-1">
                 AWARD A GREEN TICKET TO
               </span>
-              <h2 className={`font-display font-black text-navy-950 leading-tight break-words [overflow-wrap:anywhere] [word-break:break-word] ${
-                (activeDisplayStudent || '').length > 22 ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-4xl'
-              }`}>
+              <h2 className={`font-display font-black text-navy-950 leading-tight break-words [overflow-wrap:anywhere] [word-break:break-word] ${(activeDisplayStudent || '').length > 22 ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-4xl'
+                }`}>
                 {activeDisplayStudent}
               </h2>
             </div>
@@ -2003,7 +2015,7 @@ function RaffleDashboard({
         let pCo = [];
         try {
           pCo = Array.isArray(p.coTaughtHomerooms) ? p.coTaughtHomerooms : (p.coTaughtHomerooms ? JSON.parse(p.coTaughtHomerooms) : []);
-        } catch (e) {}
+        } catch (e) { }
         if (pCo.some(h => {
           const s = (h || '').trim().toLowerCase();
           return s === myName || s === myEmail;
@@ -2240,7 +2252,7 @@ function RaffleDashboard({
         // Cycle names
         const randomCandidate = candidates[Math.floor(Math.random() * candidates.length)];
         setTickerName(randomCandidate.name);
-        
+
         // Decelerate speed
         const progress = elapsed / duration;
         speed = 40 + Math.pow(progress, 2.5) * 520;
@@ -2272,7 +2284,12 @@ function RaffleDashboard({
 
       setRecentlySavedWinner(savedRecord);
       setRaffleWinners(prev => [savedRecord, ...prev]);
-      showToast(`🎉 ${winningCandidate.name} won! Recorded to Raffle History (4-week victory cooldown active).`);
+      if (window.triggerRefresh) window.triggerRefresh();
+      if (targetType === 'student') {
+        showToast(`🎉 ${winningCandidate.name} won! Awarded +5 Responsible tickets & saved to Raffle History (4-week victory cooldown active).`);
+      } else {
+        showToast(`🎉 ${winningCandidate.name} won! Recorded to Raffle History (4-week victory cooldown active).`);
+      }
     } catch (err) {
       console.error("Failed to record raffle winner:", err);
       showToast(err.message || "Warning: Could not save raffle winner to history.");
@@ -2292,6 +2309,7 @@ function RaffleDashboard({
         setRecentlySavedWinner(null);
         setWinner(null);
       }
+      if (window.triggerRefresh) window.triggerRefresh();
       showToast("Raffle record removed. Candidate is back in the active pool.");
     } catch (err) {
       console.error("Error deleting winner record:", err);
@@ -2508,7 +2526,7 @@ function RaffleDashboard({
                 <span>Configure Drawing Pool</span>
                 <Filter className="w-4 h-4 text-gray-400" />
               </h3>
-              
+
               <div>
                 <label className="block text-xs font-bold text-gray-500 mb-1">Ticket Time Period</label>
                 <select
@@ -2609,8 +2627,8 @@ function RaffleDashboard({
                     <p className="text-xs sm:text-sm text-navy-200 mt-2">
                       {targetType === 'student'
                         ? (isAdmin && !selectedHomeroom
-                            ? "Drawing across the entire school with 4-week cooldown protection."
-                            : `Drawing for class: ${selectedHomeroom || profile?.name || 'Students'}`)
+                          ? "Drawing across the entire school with 4-week cooldown protection."
+                          : `Drawing for class: ${selectedHomeroom || profile?.name || 'Students'}`)
                         : "Drawing among teachers who awarded tickets."}
                     </p>
                   </div>
@@ -2634,9 +2652,8 @@ function RaffleDashboard({
                     <span>Rolling the Weighted Ticket Drum...</span>
                   </div>
                   <div className="h-32 flex items-center justify-center border-2 border-yellow-500/40 bg-navy-950/80 p-4 rounded-2xl shadow-2xl backdrop-blur-xs">
-                    <div className={`font-black font-display tracking-tight text-yellow-300 animate-fade-in break-words [overflow-wrap:anywhere] [word-break:break-word] w-full text-center ${
-                      (tickerName || '').length > 22 ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-4xl'
-                    }`}>
+                    <div className={`font-black font-display tracking-tight text-yellow-300 animate-fade-in break-words [overflow-wrap:anywhere] [word-break:break-word] w-full text-center ${(tickerName || '').length > 22 ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-4xl'
+                      }`}>
                       {tickerName}
                     </div>
                   </div>
@@ -2651,9 +2668,8 @@ function RaffleDashboard({
 
                   <div className="bg-yellow-500 text-navy-950 p-6 rounded-3xl shadow-2xl shadow-yellow-500/30 border-4 border-white inline-block w-full text-center">
                     <Crown className="w-14 h-14 mx-auto mb-2 text-navy-950 fill-current animate-bounce" />
-                    <h2 className={`font-black font-display leading-tight tracking-tight break-words [overflow-wrap:anywhere] [word-break:break-word] ${
-                      (winner.name || '').length > 22 ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-4xl'
-                    }`}>
+                    <h2 className={`font-black font-display leading-tight tracking-tight break-words [overflow-wrap:anywhere] [word-break:break-word] ${(winner.name || '').length > 22 ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-4xl'
+                      }`}>
                       {winner.name}
                     </h2>
                     {winner.homeroom && (
@@ -2664,6 +2680,14 @@ function RaffleDashboard({
                     <div className="bg-navy-900 text-white rounded-2xl px-4 py-2 mt-4 inline-block text-xs font-bold shadow-inner">
                       {winner.count} Tickets This Period · {Math.round((winner.count / Math.max(1, totalTickets + winner.count)) * 100)}% Win Chance
                     </div>
+
+                    {targetType === 'student' && (
+                      <div className="mt-3">
+                        <span className="inline-flex items-center gap-1.5 bg-emerald-700 text-white px-3.5 py-1.5 rounded-xl text-xs font-black shadow-sm border border-emerald-500">
+                          🎟️ +5 Responsible Tickets Automatically Awarded!
+                        </span>
+                      </div>
+                    )}
 
                     {/* Auto-saved notice */}
                     <div className="mt-4 pt-3 border-t border-navy-900/20 text-xs font-bold text-navy-900 flex items-center justify-center gap-1.5">
@@ -3642,7 +3666,7 @@ function TopStudentsLeaderboardModal({ isOpen, onClose, students = [], balances 
 }
 
 // --- Admin Spending Report Component (School, Grade Level, and Teacher) ---
-function AdminSpendingReport({ spending = [], students = [], profiles = [], goldenTickets = [], goldenSpending = [], showToast, isModal = false, onClose = () => {} }) {
+function AdminSpendingReport({ spending = [], students = [], profiles = [], goldenTickets = [], goldenSpending = [], showToast, isModal = false, onClose = () => { } }) {
   const [activeSection, setActiveSection] = useState('grades'); // 'grades' | 'homerooms' | 'teachers' | 'transactions' | 'golden'
   const [dateFilter, setDateFilter] = useState('all'); // 'all' | 'today' | '7days' | '30days' | '90days'
   const [gradeFilter, setGradeFilter] = useState('all');
@@ -3694,6 +3718,44 @@ function AdminSpendingReport({ spending = [], students = [], profiles = [], gold
       };
     }).sort((a, b) => b.balance - a.balance || b.earned - a.earned || a.className.localeCompare(b.className));
   }, [allHomerooms, students, goldenTickets, goldenSpending]);
+
+  // Golden tickets breakdown aggregated by grade level
+  const goldenGradeReport = useMemo(() => {
+    const classToGrade = new Map();
+    const classGradeCounts = new Map();
+    students.forEach(s => {
+      const cls = s.homeroom || 'Unassigned';
+      const gr = s.grade || 'Unassigned';
+      if (!classGradeCounts.has(cls)) classGradeCounts.set(cls, {});
+      const counts = classGradeCounts.get(cls);
+      counts[gr] = (counts[gr] || 0) + 1;
+    });
+    classGradeCounts.forEach((counts, cls) => {
+      const topGrade = Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0] || 'Unassigned';
+      classToGrade.set(cls, topGrade);
+    });
+
+    const gradeMap = new Map();
+    allGrades.forEach(g => {
+      gradeMap.set(g, { grade: g, classCount: 0, earned: 0, spent: 0, balance: 0, transactions: 0 });
+    });
+
+    goldenClassReport.forEach(c => {
+      const assignedGrade = classToGrade.get(c.className) || 'Clubs / Unassigned';
+      if (!gradeMap.has(assignedGrade)) {
+        if (c.earned === 0 && c.spent === 0) return;
+        gradeMap.set(assignedGrade, { grade: assignedGrade, classCount: 0, earned: 0, spent: 0, balance: 0, transactions: 0 });
+      }
+      const entry = gradeMap.get(assignedGrade);
+      entry.classCount += 1;
+      entry.earned += c.earned;
+      entry.spent += c.spent;
+      entry.balance += c.balance;
+      entry.transactions += c.transactions;
+    });
+
+    return Array.from(gradeMap.values()).sort((a, b) => b.balance - a.balance || a.grade.localeCompare(b.grade));
+  }, [allGrades, students, goldenClassReport]);
 
   const goldenSummary = useMemo(() => {
     const totalEarned = goldenTickets.length;
@@ -4686,6 +4748,58 @@ function AdminSpendingReport({ spending = [], students = [], profiles = [], gold
             </div>
           </div>
 
+          {/* Grade Level Spendable Golden Tickets Breakdown */}
+          <div className="bg-white rounded-2xl border border-amber-200 overflow-hidden shadow-2xs">
+            <div className="p-4 bg-gradient-to-r from-amber-50 to-yellow-50 border-b border-amber-200 flex items-center justify-between flex-wrap gap-2">
+              <div>
+                <h3 className="text-sm font-extrabold text-amber-950 flex items-center gap-2">
+                  <Star className="w-4 h-4 fill-amber-400 text-amber-600" />
+                  Spendable Golden Tickets by Grade Level
+                </h3>
+                <p className="text-[11px] text-amber-800/80">
+                  Total available spendable golden tickets summed across homerooms in each grade.
+                </p>
+              </div>
+              <span className="text-xs font-black bg-amber-200/80 text-amber-950 px-3 py-1 rounded-full">
+                {goldenGradeReport.reduce((sum, g) => sum + g.balance, 0)} Total Spendable
+              </span>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs text-gray-600">
+                <thead className="bg-slate-100/70 text-[10px] font-extrabold uppercase text-slate-500 border-b">
+                  <tr>
+                    <th className="px-4 py-3">Grade Level</th>
+                    <th className="px-4 py-3 text-center">Classes</th>
+                    <th className="px-4 py-3 text-right">Spendable Balance</th>
+                    <th className="px-4 py-3 text-right">Lifetime Earned</th>
+                    <th className="px-4 py-3 text-right">Total Spent</th>
+                    <th className="px-4 py-3 text-center">Redemptions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-100">
+                  {goldenGradeReport.length === 0 ? (
+                    <tr><td colSpan="6" className="p-6 text-center text-gray-400 italic">No grade level golden ticket data found.</td></tr>
+                  ) : (
+                    goldenGradeReport.map(g => (
+                      <tr key={g.grade} className="hover:bg-amber-50/40 transition">
+                        <td className="px-4 py-3 font-extrabold text-navy-950">{g.grade}</td>
+                        <td className="px-4 py-3 text-center font-semibold text-gray-500">{g.classCount}</td>
+                        <td className="px-4 py-3 text-right font-black">
+                          <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs ${g.balance > 0 ? 'bg-amber-100 text-amber-900 border border-amber-300' : 'bg-gray-100 text-gray-500'}`}>
+                            {g.balance} spendable
+                          </span>
+                        </td>
+                        <td className="px-4 py-3 text-right font-bold text-gray-700">{g.earned}</td>
+                        <td className="px-4 py-3 text-right font-bold text-red-600">{g.spent}</td>
+                        <td className="px-4 py-3 text-center font-bold text-gray-700">{g.transactions}</td>
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
           {/* Class Breakdown Table */}
           <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-2xs">
             <div className="p-4 bg-slate-50 border-b border-gray-200 flex items-center justify-between flex-wrap gap-2">
@@ -4865,7 +4979,7 @@ function TeacherTicketTimelineReport({
   defaultTeacherFilter = null,
   showToast,
   isModal = false,
-  onClose = () => {},
+  onClose = () => { },
   onPrintReport = null
 }) {
   const isAdmin = profile?.role === 'admin';
@@ -5738,11 +5852,10 @@ function TeacherTicketTimelineReport({
                   type="button"
                   onClick={() => setTimelinePreset(p.id)}
                   aria-pressed={timelinePreset === p.id}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer min-h-[36px] ${
-                    timelinePreset === p.id
-                      ? 'bg-amber-400 text-emerald-950 shadow-sm ring-2 ring-white/40'
-                      : 'bg-emerald-950/60 hover:bg-emerald-950 text-emerald-100 border border-emerald-700'
-                  }`}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer min-h-[36px] ${timelinePreset === p.id
+                    ? 'bg-amber-400 text-emerald-950 shadow-sm ring-2 ring-white/40'
+                    : 'bg-emerald-950/60 hover:bg-emerald-950 text-emerald-100 border border-emerald-700'
+                    }`}
                 >
                   {p.label}
                 </button>
@@ -6032,11 +6145,10 @@ function TeacherTicketTimelineReport({
 
       {/* Actionable Panel: "Who Needs Recognition?" Roster Equity Bar */}
       {targetRosterStudents.length > 0 && targetRosterStudents.length <= 60 && (
-        <div className={`rounded-2xl p-4 sm:p-5 border transition ${
-          summaryStats.unrecognizedStudents.length === 0
-            ? 'bg-emerald-50/80 border-emerald-200'
-            : 'bg-white border-amber-200 shadow-2xs'
-        }`}>
+        <div className={`rounded-2xl p-4 sm:p-5 border transition ${summaryStats.unrecognizedStudents.length === 0
+          ? 'bg-emerald-50/80 border-emerald-200'
+          : 'bg-white border-amber-200 shadow-2xs'
+          }`}>
           {summaryStats.unrecognizedStudents.length === 0 ? (
             <div className="flex items-center gap-3 text-emerald-900">
               <CheckCircle2 className="w-6 h-6 text-emerald-600 flex-shrink-0" />
@@ -6099,9 +6211,8 @@ function TeacherTicketTimelineReport({
                   return (
                     <div
                       key={st.id || st.name}
-                      className={`flex items-center justify-between gap-2 p-2.5 rounded-xl border ${
-                        isAbsent ? 'bg-red-50/40 border-red-200 opacity-60' : 'bg-slate-50/80 border-slate-200 hover:border-emerald-300'
-                      }`}
+                      className={`flex items-center justify-between gap-2 p-2.5 rounded-xl border ${isAbsent ? 'bg-red-50/40 border-red-200 opacity-60' : 'bg-slate-50/80 border-slate-200 hover:border-emerald-300'
+                        }`}
                     >
                       <div className="min-w-0 flex-1">
                         <div className="text-xs font-extrabold text-navy-950 truncate" title={st.name}>
@@ -6173,11 +6284,10 @@ function TeacherTicketTimelineReport({
           role="tab"
           aria-selected={activeTab === 'students'}
           onClick={() => setActiveTab('students')}
-          className={`px-4 py-2.5 text-xs sm:text-sm font-extrabold border-b-2 transition flex items-center gap-2 cursor-pointer ${
-            activeTab === 'students'
-              ? 'border-emerald-600 text-emerald-800 bg-emerald-50/50 rounded-t-xl'
-              : 'border-transparent text-gray-500 hover:text-gray-800'
-          }`}
+          className={`px-4 py-2.5 text-xs sm:text-sm font-extrabold border-b-2 transition flex items-center gap-2 cursor-pointer ${activeTab === 'students'
+            ? 'border-emerald-600 text-emerald-800 bg-emerald-50/50 rounded-t-xl'
+            : 'border-transparent text-gray-500 hover:text-gray-800'
+            }`}
         >
           <Users className="w-4 h-4" />
           <span>Student Breakdown & Quick Award ({studentBreakdown.length})</span>
@@ -6188,11 +6298,10 @@ function TeacherTicketTimelineReport({
           role="tab"
           aria-selected={activeTab === 'timeline'}
           onClick={() => setActiveTab('timeline')}
-          className={`px-4 py-2.5 text-xs sm:text-sm font-extrabold border-b-2 transition flex items-center gap-2 cursor-pointer ${
-            activeTab === 'timeline'
-              ? 'border-emerald-600 text-emerald-800 bg-emerald-50/50 rounded-t-xl'
-              : 'border-transparent text-gray-500 hover:text-gray-800'
-          }`}
+          className={`px-4 py-2.5 text-xs sm:text-sm font-extrabold border-b-2 transition flex items-center gap-2 cursor-pointer ${activeTab === 'timeline'
+            ? 'border-emerald-600 text-emerald-800 bg-emerald-50/50 rounded-t-xl'
+            : 'border-transparent text-gray-500 hover:text-gray-800'
+            }`}
         >
           <BarChart3 className="w-4 h-4" />
           <span>Daily Visual Timeline ({dailyTimelineSeries.filter(d => d.total + d.golden > 0).length} active days)</span>
@@ -6203,11 +6312,10 @@ function TeacherTicketTimelineReport({
           role="tab"
           aria-selected={activeTab === 'log'}
           onClick={() => setActiveTab('log')}
-          className={`px-4 py-2.5 text-xs sm:text-sm font-extrabold border-b-2 transition flex items-center gap-2 cursor-pointer ${
-            activeTab === 'log'
-              ? 'border-emerald-600 text-emerald-800 bg-emerald-50/50 rounded-t-xl'
-              : 'border-transparent text-gray-500 hover:text-gray-800'
-          }`}
+          className={`px-4 py-2.5 text-xs sm:text-sm font-extrabold border-b-2 transition flex items-center gap-2 cursor-pointer ${activeTab === 'log'
+            ? 'border-emerald-600 text-emerald-800 bg-emerald-50/50 rounded-t-xl'
+            : 'border-transparent text-gray-500 hover:text-gray-800'
+            }`}
         >
           <History className="w-4 h-4" />
           <span>Itemized Ticket Log & Undo ({combinedLogEntries.length})</span>
@@ -6290,11 +6398,10 @@ function TeacherTicketTimelineReport({
                           <div className="text-[10px] text-gray-400">{s.grade}</div>
                         </td>
                         <td className="px-4 py-3 text-center">
-                          <span className={`inline-flex items-center justify-center min-w-[32px] px-2.5 py-1 rounded-full font-black text-xs ${
-                            s.total > 0
-                              ? 'bg-emerald-100 text-emerald-900 border border-emerald-300'
-                              : 'bg-amber-100 text-amber-900 border border-amber-300'
-                          }`}>
+                          <span className={`inline-flex items-center justify-center min-w-[32px] px-2.5 py-1 rounded-full font-black text-xs ${s.total > 0
+                            ? 'bg-emerald-100 text-emerald-900 border border-emerald-300'
+                            : 'bg-amber-100 text-amber-900 border border-amber-300'
+                            }`}>
                             {s.total}
                           </span>
                         </td>
@@ -6401,17 +6508,15 @@ function TeacherTicketTimelineReport({
                         type="button"
                         onClick={() => setSelectedDayKey(isSelected ? null : d.dayKey)}
                         title={`${d.dayKey}: ${d.total} tickets (R:${d.Respectful}, S:${d.Responsible}, D:${d.Determined}${d.golden ? `, Golden:${d.golden}` : ''})`}
-                        className={`flex-1 min-w-[34px] flex flex-col items-center group cursor-pointer focus:outline-none ${
-                          isSelected ? 'ring-2 ring-emerald-600 rounded-xl p-1 bg-emerald-50' : ''
-                        }`}
+                        className={`flex-1 min-w-[34px] flex flex-col items-center group cursor-pointer focus:outline-none ${isSelected ? 'ring-2 ring-emerald-600 rounded-xl p-1 bg-emerald-50' : ''
+                          }`}
                       >
                         <span className={`text-[10px] font-black mb-1 ${totalForDay > 0 ? 'text-navy-950' : 'text-gray-300'}`}>
                           {totalForDay}
                         </span>
                         <div
-                          className={`w-full max-w-[28px] rounded-t-lg overflow-hidden flex flex-col-reverse transition-all ${
-                            totalForDay === 0 ? 'bg-gray-100' : 'shadow-2xs group-hover:opacity-90'
-                          }`}
+                          className={`w-full max-w-[28px] rounded-t-lg overflow-hidden flex flex-col-reverse transition-all ${totalForDay === 0 ? 'bg-gray-100' : 'shadow-2xs group-hover:opacity-90'
+                            }`}
                           style={{ height: `${heightPct}px` }}
                         >
                           {d.Respectful > 0 && (
@@ -6536,10 +6641,10 @@ function TeacherTicketTimelineReport({
                       entry.entryType === 'golden'
                         ? 'bg-amber-100 text-amber-900 border border-amber-300'
                         : entry.reason === 'Respectful'
-                        ? 'bg-blue-100 text-blue-800 border border-blue-200'
-                        : entry.reason === 'Responsible'
-                        ? 'bg-amber-100 text-amber-800 border border-amber-200'
-                        : 'bg-purple-100 text-purple-800 border border-purple-200';
+                          ? 'bg-blue-100 text-blue-800 border border-blue-200'
+                          : entry.reason === 'Responsible'
+                            ? 'bg-amber-100 text-amber-800 border border-amber-200'
+                            : 'bg-purple-100 text-purple-800 border border-purple-200';
                     return (
                       <tr key={`${entry.entryType}_${entry.id}`} className="hover:bg-slate-50 transition">
                         <td className="px-4 py-2.5 text-gray-500 whitespace-nowrap">{dateStr}</td>
@@ -6687,7 +6792,8 @@ function PrintableTimelineReport({ data, onClose }) {
           </div>
         </div>
 
-        <style dangerouslySetInnerHTML={{ __html: `
+        <style dangerouslySetInnerHTML={{
+          __html: `
           @media print {
             #root > div > header,
             #root > div > nav,
@@ -7045,7 +7151,7 @@ function AccessibilityModal({ isOpen, onClose, highContrast, setHighContrast, fo
   if (!isOpen) return null;
 
   return (
-    <div 
+    <div
       className="fixed inset-0 bg-navy-950/60 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-fade-in"
       role="dialog"
       aria-modal="true"
@@ -7065,8 +7171,8 @@ function AccessibilityModal({ isOpen, onClose, highContrast, setHighContrast, fo
               <p className="text-xs text-gray-600 font-medium">Section 508 & VA State Public Schools Compliant</p>
             </div>
           </div>
-          <button 
-            onClick={onClose} 
+          <button
+            onClick={onClose}
             className="p-2 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded-full transition min-h-[44px] min-w-[44px] flex items-center justify-center"
             aria-label="Close Accessibility Settings Modal"
           >
@@ -7218,7 +7324,7 @@ function PWAInstallModal({ isOpen, onClose, deferredPrompt, isIOS, isStandalone 
   };
 
   return (
-    <div 
+    <div
       className="fixed inset-0 bg-navy-950/60 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-fade-in"
       role="dialog"
       aria-modal="true"
@@ -7236,8 +7342,8 @@ function PWAInstallModal({ isOpen, onClose, deferredPrompt, isIOS, isStandalone 
               <p className="text-xs text-emerald-700 font-bold">Use as a full App on iPad, iPhone & Android</p>
             </div>
           </div>
-          <button 
-            onClick={onClose} 
+          <button
+            onClick={onClose}
             className="p-2 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded-full transition min-h-[44px] min-w-[44px] flex items-center justify-center"
             aria-label="Close Install App Modal"
           >
@@ -7338,7 +7444,7 @@ function AppFooter({ onOpenAccessibility, onOpenInstall, isStandalone }) {
         </div>
 
         <div className="flex items-center flex-wrap justify-center gap-4 text-xs font-semibold">
-          <button 
+          <button
             type="button"
             onClick={onOpenAccessibility}
             className="text-amber-300 hover:text-white underline transition flex items-center gap-1 min-h-[44px]"
@@ -7348,7 +7454,7 @@ function AppFooter({ onOpenAccessibility, onOpenInstall, isStandalone }) {
           </button>
 
           {!isStandalone && (
-            <button 
+            <button
               type="button"
               onClick={onOpenInstall}
               className="text-amber-300 hover:text-white underline transition flex items-center gap-1 min-h-[44px]"
@@ -7392,8 +7498,8 @@ function Navbar({ profile, tickets, onSignOut, onRoleSwitch, onHelp, activeView,
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <img src="/favicon.svg" alt="Rolling Ridge Elementary School Crest" className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg shadow-sm border border-emerald-400" />
-            <span 
-              className="font-extrabold text-base sm:text-xl tracking-tight cursor-pointer flex items-center gap-1 hover:text-amber-200 transition" 
+            <span
+              className="font-extrabold text-base sm:text-xl tracking-tight cursor-pointer flex items-center gap-1 hover:text-amber-200 transition"
               onClick={() => setActiveView('dashboard')}
               tabIndex={0}
               onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setActiveView('dashboard'); }}
@@ -7411,8 +7517,8 @@ function Navbar({ profile, tickets, onSignOut, onRoleSwitch, onHelp, activeView,
               {profile.name} ({profile.role})
             </span>
 
-            <button 
-              onClick={() => setActiveView('dashboard')} 
+            <button
+              onClick={() => setActiveView('dashboard')}
               aria-label="View Main Dashboard"
               aria-current={activeView === 'dashboard' ? 'page' : undefined}
               className={`flex items-center gap-1 sm:gap-1.5 hover:bg-emerald-700 px-2.5 sm:px-3 py-2 rounded-xl transition text-xs sm:text-sm font-bold min-h-[44px] ${activeView === 'dashboard' ? 'bg-emerald-950 text-amber-300 border border-amber-300/40 shadow-inner' : ''}`}
@@ -7420,8 +7526,8 @@ function Navbar({ profile, tickets, onSignOut, onRoleSwitch, onHelp, activeView,
               Dashboard
             </button>
 
-            <button 
-              onClick={() => setActiveView('raffle')} 
+            <button
+              onClick={() => setActiveView('raffle')}
               aria-label="View Weekly Raffle"
               aria-current={activeView === 'raffle' ? 'page' : undefined}
               className={`flex items-center gap-1 sm:gap-1.5 hover:bg-emerald-700 px-2.5 sm:px-3 py-2 rounded-xl transition text-xs sm:text-sm font-bold min-h-[44px] ${activeView === 'raffle' ? 'bg-emerald-950 text-amber-300 border border-amber-300/40 shadow-inner' : ''}`}
@@ -7430,8 +7536,8 @@ function Navbar({ profile, tickets, onSignOut, onRoleSwitch, onHelp, activeView,
             </button>
 
             {/* Sync Data Button */}
-            <button 
-              onClick={onSync} 
+            <button
+              onClick={onSync}
               disabled={isSyncing}
               aria-label={isSyncing ? "Syncing tickets and balances..." : "Sync latest data"}
               title="Sync latest tickets and balances with server"
@@ -7442,8 +7548,8 @@ function Navbar({ profile, tickets, onSignOut, onRoleSwitch, onHelp, activeView,
             </button>
 
             {/* Role Button - accessible on all screen sizes */}
-            <button 
-              onClick={onRoleSwitch} 
+            <button
+              onClick={onRoleSwitch}
               aria-label={`Switch Role (Current role: ${profile.role})`}
               title={`Switch Role (Current role: ${profile.role})`}
               className="flex items-center gap-1 hover:bg-emerald-700 bg-emerald-900/60 lg:bg-transparent border border-amber-300/30 lg:border-none px-2 sm:px-2.5 py-2 rounded-xl transition text-xs sm:text-sm font-bold min-h-[44px] text-amber-200 lg:text-white"
@@ -7453,8 +7559,8 @@ function Navbar({ profile, tickets, onSignOut, onRoleSwitch, onHelp, activeView,
             </button>
 
             {/* Change Password Button */}
-            <button 
-              onClick={onChangePassword} 
+            <button
+              onClick={onChangePassword}
               aria-label="Change Account Password"
               title="Change Account Password"
               className="hidden sm:flex items-center gap-1 hover:bg-emerald-700 bg-emerald-900/60 lg:bg-transparent border border-amber-300/30 lg:border-none px-2 sm:px-2.5 py-2 rounded-xl transition text-xs sm:text-sm font-bold min-h-[44px] text-amber-200 lg:text-white"
@@ -7463,8 +7569,8 @@ function Navbar({ profile, tickets, onSignOut, onRoleSwitch, onHelp, activeView,
               <span className="hidden lg:inline">Password</span>
             </button>
 
-            <button 
-              onClick={onOpenAccessibility} 
+            <button
+              onClick={onOpenAccessibility}
               aria-label="Accessibility Settings (Section 508 and WCAG)"
               title="Accessibility Settings"
               className="hidden sm:flex items-center gap-1 bg-emerald-900/60 hover:bg-emerald-700 text-amber-200 border border-amber-300/30 px-2.5 py-2 rounded-xl transition text-xs sm:text-sm font-bold min-h-[44px]"
@@ -7474,8 +7580,8 @@ function Navbar({ profile, tickets, onSignOut, onRoleSwitch, onHelp, activeView,
             </button>
 
             {!isStandalone && (
-              <button 
-                onClick={onOpenInstall} 
+              <button
+                onClick={onOpenInstall}
                 aria-label="Install RRD Ticket Tracker App on iPad, iPhone or Android"
                 title="Install App"
                 className="hidden md:flex items-center gap-1 bg-amber-400 hover:bg-amber-300 text-emerald-950 font-black px-2.5 py-2 rounded-xl transition text-xs sm:text-sm shadow-md min-h-[44px]"
@@ -7492,9 +7598,9 @@ function Navbar({ profile, tickets, onSignOut, onRoleSwitch, onHelp, activeView,
             {/* Export Button / Dropdown */}
             {profile.role === 'admin' ? (
               <div className="relative hidden lg:block">
-                <button 
-                  onClick={() => setShowAdminExportDropdown(prev => !prev)} 
-                  aria-label="Export Reports Menu" 
+                <button
+                  onClick={() => setShowAdminExportDropdown(prev => !prev)}
+                  aria-label="Export Reports Menu"
                   aria-expanded={showAdminExportDropdown}
                   className="flex items-center gap-1 hover:bg-emerald-700 px-2.5 py-2 rounded-xl transition text-xs sm:text-sm font-bold min-h-[44px] cursor-pointer"
                 >
@@ -7689,7 +7795,7 @@ function Login({ onLoginSuccess, showToast, onOpenAccessibility, onOpenInstall, 
       const savedTab = localStorage.getItem('rrd_last_login_tab');
       if (savedTab === 'teacher' || savedTab === 'student') return savedTab;
       if (localStorage.getItem('user_email')) return 'teacher';
-    } catch (e) {}
+    } catch (e) { }
     return 'student';
   });
   const [teacherMode, setTeacherMode] = useState('login'); // 'login' | 'register' | 'forgot'
@@ -7717,7 +7823,7 @@ function Login({ onLoginSuccess, showToast, onOpenAccessibility, onOpenInstall, 
     setError('');
     try {
       localStorage.setItem('rrd_last_login_tab', tab);
-    } catch (e) {}
+    } catch (e) { }
   };
 
   const handleStudentSubmit = async (e) => {
@@ -7731,7 +7837,7 @@ function Login({ onLoginSuccess, showToast, onOpenAccessibility, onOpenInstall, 
       });
       try {
         localStorage.setItem('rrd_last_login_tab', 'student');
-      } catch (err) {}
+      } catch (err) { }
       showToast(`Welcome back, ${data.profile.name}!`);
       onLoginSuccess(data.profile, data.token);
     } catch (err) {
@@ -7753,7 +7859,7 @@ function Login({ onLoginSuccess, showToast, onOpenAccessibility, onOpenInstall, 
         });
         showToast("Registration successful! Logging in...");
       }
-      
+
       const data = await api.fetch('/api/auth/teacher', {
         method: 'POST',
         body: JSON.stringify({ email: email.trim(), password })
@@ -7763,7 +7869,7 @@ function Login({ onLoginSuccess, showToast, onOpenAccessibility, onOpenInstall, 
       try {
         localStorage.setItem('user_email', email.trim().toLowerCase());
         localStorage.setItem('rrd_last_login_tab', 'teacher');
-      } catch (err) {}
+      } catch (err) { }
 
       // Register with browser Password Manager / AutoFill API (Chrome & Safari WebKit)
       if (window.PasswordCredential && navigator.credentials?.store) {
@@ -7773,8 +7879,8 @@ function Login({ onLoginSuccess, showToast, onOpenAccessibility, onOpenInstall, 
             password: password,
             name: data.profile.name || email.trim()
           });
-          navigator.credentials.store(cred).catch(() => {});
-        } catch (credErr) {}
+          navigator.credentials.store(cred).catch(() => { });
+        } catch (credErr) { }
       }
 
       onLoginSuccess(data.profile, data.token);
@@ -8221,11 +8327,11 @@ function MathSprintGame() {
         </h2>
         <span className="text-xs font-bold text-purple-600 bg-purple-50 px-2.5 py-1 rounded-full">High Score: {highScore} pts</span>
       </div>
-      
+
       {!isPlaying ? (
         <div className="text-center py-6 space-y-4 flex-1 flex flex-col justify-center">
           <p className="text-sm text-gray-500">Train your brain! Answer as many math equations as you can in 30 seconds!</p>
-          <button 
+          <button
             onClick={startGame}
             className="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2.5 px-6 rounded-xl transition text-sm shadow-sm w-fit mx-auto cursor-pointer"
           >
@@ -8245,7 +8351,7 @@ function MathSprintGame() {
             </div>
           </div>
           <form onSubmit={handleSubmit} className="flex gap-2">
-            <input 
+            <input
               type="number"
               required
               autoFocus
@@ -8318,7 +8424,7 @@ function StudentDashboard({ studentData, onSignOut, onOpenAccessibility, onOpenI
               </div>
               <div className="flex items-center gap-2 sm:gap-3">
                 <span className="text-xs sm:text-sm font-semibold text-emerald-100 hidden md:inline">Hello, {profile.name}</span>
-                
+
                 <button
                   type="button"
                   onClick={onSync}
@@ -8373,8 +8479,8 @@ function StudentDashboard({ studentData, onSignOut, onOpenAccessibility, onOpenI
             {/* Mascot Avatar Display */}
             <div className="w-16 h-16 rounded-full bg-brand-100 flex items-center justify-center text-4xl shadow-inner border border-brand-200 flex-shrink-0 relative group">
               <span className="select-none">{avatar}</span>
-              <button 
-                onClick={() => setShowAvatarModal(true)} 
+              <button
+                onClick={() => setShowAvatarModal(true)}
                 title="Change Avatar"
                 className="absolute inset-0 bg-black/40 text-white text-[10px] font-black rounded-full opacity-0 group-hover:opacity-100 transition flex items-center justify-center cursor-pointer border-none outline-none"
               >
@@ -8413,11 +8519,11 @@ function StudentDashboard({ studentData, onSignOut, onOpenAccessibility, onOpenI
                   <span>Class Tickets: {classTicketsEarned}</span>
                   <span>Goal: {classGoal.goalTickets}</span>
                 </div>
-                <div 
-                  role="progressbar" 
-                  aria-valuenow={classProgress} 
-                  aria-valuemin="0" 
-                  aria-valuemax="100" 
+                <div
+                  role="progressbar"
+                  aria-valuenow={classProgress}
+                  aria-valuemin="0"
+                  aria-valuemax="100"
                   aria-label="Class reward goal progress"
                   className="w-full bg-gray-100 rounded-full h-3.5 overflow-hidden"
                 >
@@ -8444,11 +8550,11 @@ function StudentDashboard({ studentData, onSignOut, onOpenAccessibility, onOpenI
                   <span>Grade Golden Tickets: {gradeGoldenEarned}</span>
                   <span>Goal: {gradeGoal.goalGolden}</span>
                 </div>
-                <div 
-                  role="progressbar" 
-                  aria-valuenow={gradeProgress} 
-                  aria-valuemin="0" 
-                  aria-valuemax="100" 
+                <div
+                  role="progressbar"
+                  aria-valuenow={gradeProgress}
+                  aria-valuemin="0"
+                  aria-valuemax="100"
                   aria-label="Grade golden ticket goal progress"
                   className="w-full bg-gray-100 rounded-full h-3.5 overflow-hidden"
                 >
@@ -8698,9 +8804,9 @@ function ClubsModal({
   const visibleGroups = isAdmin
     ? studentGroups
     : studentGroups.filter(g => {
-        const sp = Array.isArray(g.sponsors) ? g.sponsors.map(s => String(s).trim().toLowerCase()) : [];
-        return sp.length === 0 || sp.some(s => s === myEmailLower || s === myNameLower || (myNameLower && s.includes(myNameLower)));
-      });
+      const sp = Array.isArray(g.sponsors) ? g.sponsors.map(s => String(s).trim().toLowerCase()) : [];
+      return sp.length === 0 || sp.some(s => s === myEmailLower || s === myNameLower || (myNameLower && s.includes(myNameLower)));
+    });
 
   return (
     <div className="fixed inset-0 bg-navy-950/60 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-fade-in" role="dialog" aria-modal="true">
@@ -9876,7 +9982,7 @@ function ShareClassModal({ isOpen, onClose, profile, profiles = [], onShareClass
     let pCo = [];
     try {
       pCo = Array.isArray(p.coTaughtHomerooms) ? p.coTaughtHomerooms : (p.coTaughtHomerooms ? JSON.parse(p.coTaughtHomerooms) : []);
-    } catch (e) {}
+    } catch (e) { }
     return pCo.some(h => {
       const s = (h || '').trim().toLowerCase();
       return s === myNameLower || s === myEmailLower || s === (classToShare || '').trim().toLowerCase();
@@ -9952,7 +10058,7 @@ function ShareClassModal({ isOpen, onClose, profile, profiles = [], onShareClass
             <Share className="w-4 h-4 text-emerald-600" /> Share My Class with a Co-Teacher
           </h3>
           <p className="text-xs text-gray-500">Grant another teacher full access to award tickets and view your roster.</p>
-          
+
           <div className="space-y-2.5">
             <div>
               <label className="block text-[11px] font-bold text-gray-600 mb-1">Select Co-Teacher</label>
@@ -10011,7 +10117,7 @@ function ShareClassModal({ isOpen, onClose, profile, profiles = [], onShareClass
             <GitMerge className="w-4 h-4 text-brand-600" /> Connect to Class or Switch Block
           </h3>
           <p className="text-xs text-gray-500">Add an existing school class or departmental block directly to your class switcher.</p>
-          
+
           <div className="space-y-2.5">
             {availableClassesToConnect.length > 0 && (
               <div>
@@ -10345,7 +10451,7 @@ function HomeroomDashboard({ profile, students, tickets, showToast, user, effect
         let pCo = [];
         try {
           pCo = Array.isArray(p.coTaughtHomerooms) ? p.coTaughtHomerooms : (p.coTaughtHomerooms ? JSON.parse(p.coTaughtHomerooms) : []);
-        } catch (e) {}
+        } catch (e) { }
         if (pCo.some(h => {
           const s = (h || '').trim().toLowerCase();
           return s === myName || s === myEmail;
@@ -10645,6 +10751,35 @@ function HomeroomDashboard({ profile, students, tickets, showToast, user, effect
     }
   };
 
+  const handleGiveBonusTickets = async (recipient) => {
+    if (!effectiveUid || !profile) {
+      showToast("Your profile isn't fully loaded yet. Please wait a moment and try again.");
+      return;
+    }
+    setIsSubmitting(true);
+    setSubmittingFor(recipient);
+    try {
+      const customDate = resolveSelectedDate();
+      const ticketsToCreate = Array.from({ length: 5 }, () => ({
+        teacherId: user.uid,
+        teacherName: profile.name,
+        recipient,
+        recipientType: 'student',
+        reason: 'Responsible',
+        timestamp: serverTimestamp(),
+        customDate
+      }));
+      await addDocsBatch('tickets', ticketsToCreate);
+      showToast(`🏆 Awarded 5 Responsible tickets to ${recipient} for Roadrunner of the Month!`);
+    } catch (e) {
+      console.error("Error saving bonus tickets:", e);
+      showToast(`Error saving Roadrunner of the Month tickets. Please try again.`);
+    } finally {
+      setIsSubmitting(false);
+      setSubmittingFor(null);
+    }
+  };
+
   const allSchoolClasses = useMemo(() => {
     const fromStudents = students.map(s => s.homeroom).filter(Boolean);
     const fromProfiles = profiles.filter(p => p.role === 'homeroom' || p.name).map(p => p.name).filter(Boolean);
@@ -10792,7 +10927,7 @@ function HomeroomDashboard({ profile, students, tickets, showToast, user, effect
           </span>
         </div>
         {onRoleSwitch && (
-          <button 
+          <button
             type="button"
             onClick={onRoleSwitch}
             className="text-xs font-bold text-emerald-800 hover:text-emerald-950 underline flex items-center gap-1 min-h-[36px]"
@@ -10954,11 +11089,11 @@ function HomeroomDashboard({ profile, students, tickets, showToast, user, effect
               <span>Goal Target: <span className="text-brand-700">{goalTarget} tickets</span></span>
               <span>Reward: <span className="text-brand-700">{rewardText}</span></span>
             </div>
-            <div 
-              role="progressbar" 
-              aria-valuenow={goalProgress} 
-              aria-valuemin="0" 
-              aria-valuemax="100" 
+            <div
+              role="progressbar"
+              aria-valuenow={goalProgress}
+              aria-valuemin="0"
+              aria-valuemax="100"
               aria-label="Class ticket goal progress"
               className="w-full bg-gray-100 rounded-full h-3.5 overflow-hidden flex items-center p-0.5"
             >
@@ -11224,7 +11359,7 @@ function HomeroomDashboard({ profile, students, tickets, showToast, user, effect
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
           {myStudents.map(student => (
             <StudentTicketCard key={student} student={student}
-              onGiveTicket={handleGiveTicketDirect} isSubmitting={isSubmitting} submittingFor={submittingFor}
+              onGiveTicket={handleGiveTicketDirect} onGiveBonusTickets={handleGiveBonusTickets} bonusLabel="🏆 Roadrunner of Month (+5)" isSubmitting={isSubmitting} submittingFor={submittingFor}
               balances={balances} onSpend={(s, spendable) => setSpendData({ student: s, spendable })}
               students={students} onEditStudent={onEditStudent} isAbsent={absentStudents.has(student)}
               onToggleAbsent={() => onToggleAbsent(student)} tickets={tickets} teacherEmail={profile.email}
@@ -11256,7 +11391,20 @@ function HomeroomDashboard({ profile, students, tickets, showToast, user, effect
         />
       </div>
 
-      {modalData && <GiveTicketModal data={modalData} onClose={() => setModalData(null)} onSelect={handleGiveTicket} isSubmitting={isSubmitting} />}
+      {modalData && (
+        <GiveTicketModal
+          data={modalData}
+          onClose={() => setModalData(null)}
+          onSelect={handleGiveTicket}
+          onQuickBonus={() => {
+            const target = modalData.recipient;
+            setModalData(null);
+            handleGiveBonusTickets(target);
+          }}
+          quickBonusLabel="🏆 Roadrunner of Month (+5 Responsible)"
+          isSubmitting={isSubmitting}
+        />
+      )}
       {spendData && <SpendPointsModal student={spendData.student} spendable={spendData.spendable} onClose={() => setSpendData(null)} showToast={showToast} />}
 
       <BatchActionToolbar
@@ -11479,6 +11627,33 @@ function SpecialistDashboard({ profile, students, tickets, showToast, user, effe
     }
   };
 
+  const handleGiveBonusTickets = async (recipient) => {
+    if (!effectiveUid || !profile) {
+      showToast("Your profile isn't fully loaded yet. Please wait a moment and try again.");
+      return;
+    }
+    setIsSubmitting(true);
+    setSubmittingFor(recipient);
+    try {
+      const ticketsToCreate = Array.from({ length: 5 }, () => ({
+        teacherId: user.uid,
+        teacherName: profile.name,
+        recipient,
+        recipientType: 'student',
+        reason: 'Responsible',
+        timestamp: serverTimestamp()
+      }));
+      await addDocsBatch('tickets', ticketsToCreate);
+      showToast(`📅 Awarded 5 Responsible tickets to ${recipient} for Attendance!`);
+    } catch (e) {
+      console.error("Error saving attendance bonus tickets:", e);
+      showToast(`Error saving Attendance tickets. Please try again.`);
+    } finally {
+      setIsSubmitting(false);
+      setSubmittingFor(null);
+    }
+  };
+
   const handleGiveTicket = async (reason) => {
     if (!effectiveUid || !profile) {
       showToast("Your profile isn't fully loaded yet. Please wait a moment and try again.");
@@ -11592,7 +11767,7 @@ function SpecialistDashboard({ profile, students, tickets, showToast, user, effe
           </span>
         </div>
         {onRoleSwitch && (
-          <button 
+          <button
             type="button"
             onClick={onRoleSwitch}
             className="text-xs font-bold text-emerald-800 hover:text-emerald-950 underline flex items-center gap-1 min-h-[36px]"
@@ -11784,7 +11959,7 @@ function SpecialistDashboard({ profile, students, tickets, showToast, user, effe
                   )}
                 </div>
                 <p className="text-gray-500 text-xs mt-0.5">
-                  {isGroupActive 
+                  {isGroupActive
                     ? `Multi-homeroom roster · All students remain in their classroom homerooms.${activeGroupObj?.description ? ` — ${activeGroupObj.description}` : ''}`
                     : 'Award the whole class, or pick a student.'}
                 </p>
@@ -11859,7 +12034,7 @@ function SpecialistDashboard({ profile, students, tickets, showToast, user, effe
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
               {studentsInClass.map(student => (
                 <StudentTicketCard key={student} student={student}
-                  onGiveTicket={handleGiveTicketDirect} isSubmitting={isSubmitting} submittingFor={submittingFor}
+                  onGiveTicket={handleGiveTicketDirect} onGiveBonusTickets={handleGiveBonusTickets} bonusLabel="📅 Attendance Award (+5)" isSubmitting={isSubmitting} submittingFor={submittingFor}
                   balances={balances} onSpend={(s, spendable) => setSpendData({ student: s, spendable })}
                   students={students} onEditStudent={onEditStudent} isAbsent={absentStudents.has(student)}
                   onToggleAbsent={() => onToggleAbsent(student)} tickets={tickets} teacherEmail={profile.email}
@@ -11888,7 +12063,20 @@ function SpecialistDashboard({ profile, students, tickets, showToast, user, effe
         </>
       )}
 
-      {modalData && <GiveTicketModal data={modalData} onClose={() => setModalData(null)} onSelect={handleGiveTicket} isSubmitting={isSubmitting} />}
+      {modalData && (
+        <GiveTicketModal
+          data={modalData}
+          onClose={() => setModalData(null)}
+          onSelect={handleGiveTicket}
+          onQuickBonus={() => {
+            const target = modalData.recipient;
+            setModalData(null);
+            handleGiveBonusTickets(target);
+          }}
+          quickBonusLabel="📅 Attendance Award (+5 Responsible)"
+          isSubmitting={isSubmitting}
+        />
+      )}
       {spendData && <SpendPointsModal student={spendData.student} spendable={spendData.spendable} onClose={() => setSpendData(null)} showToast={showToast} />}
 
       <ClubsModal
@@ -12122,7 +12310,7 @@ function AdminManageCoTeachersModal({ isOpen, onClose, targetProfile, profiles =
           <h4 className="font-bold text-xs text-emerald-900 flex items-center gap-1.5">
             <Plus className="w-4 h-4 text-emerald-700" /> Assign Another Class / Co-Teacher
           </h4>
-          
+
           <div className="space-y-2">
             <div>
               <label className="block text-[11px] font-bold text-gray-600 mb-1">Select Existing Homeroom or Teacher</label>
@@ -12369,6 +12557,53 @@ function AdminDashboard({ tickets, students, profiles, showToast, user, effectiv
     };
   }, [students, balances]);
 
+  // Spendable Golden Tickets aggregated by grade level
+  const goldenByGrade = useMemo(() => {
+    const classGradeCounts = new Map();
+    const allGradesSet = new Set();
+    students.forEach(s => {
+      const cls = s.homeroom || 'Unassigned';
+      const gr = s.grade || 'Unassigned';
+      allGradesSet.add(gr);
+      if (!classGradeCounts.has(cls)) classGradeCounts.set(cls, {});
+      const counts = classGradeCounts.get(cls);
+      counts[gr] = (counts[gr] || 0) + 1;
+    });
+
+    const classToGrade = new Map();
+    classGradeCounts.forEach((counts, cls) => {
+      const topGrade = Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0] || 'Unassigned';
+      classToGrade.set(cls, topGrade);
+    });
+
+    const allClasses = new Set(classToGrade.keys());
+    goldenTickets.forEach(g => { if (g.className) allClasses.add(g.className); });
+    (goldenSpending || []).forEach(s => { if (s.className) allClasses.add(s.className); });
+
+    const gradeStats = new Map();
+    Array.from(allGradesSet).sort().forEach(g => {
+      gradeStats.set(g, { grade: g, classCount: 0, earned: 0, spent: 0, spendable: 0 });
+    });
+
+    allClasses.forEach(cls => {
+      const earned = goldenTickets.filter(g => g.className === cls).length;
+      const spent = (goldenSpending || []).filter(s => s.className === cls).reduce((sum, s) => sum + Number(s.amount || 0), 0);
+      const spendable = Math.max(0, earned - spent);
+      const gr = classToGrade.get(cls) || 'Clubs / Unassigned';
+      if (!gradeStats.has(gr)) {
+        if (earned === 0 && spent === 0) return;
+        gradeStats.set(gr, { grade: gr, classCount: 0, earned: 0, spent: 0, spendable: 0 });
+      }
+      const entry = gradeStats.get(gr);
+      entry.classCount += 1;
+      entry.earned += earned;
+      entry.spent += spent;
+      entry.spendable += spendable;
+    });
+
+    return Array.from(gradeStats.values()).sort((a, b) => b.spendable - a.spendable || a.grade.localeCompare(b.grade));
+  }, [students, goldenTickets, goldenSpending]);
+
   const classes = useMemo(() => {
     const homerooms = students.map(s => s.homeroom).filter(Boolean);
     return [...new Set(homerooms)].sort();
@@ -12425,6 +12660,33 @@ function AdminDashboard({ tickets, students, profiles, showToast, user, effectiv
     } catch (e) {
       console.error("Error saving ticket:", e);
       showToast(`Error saving ticket. Please try again.`);
+    } finally {
+      setIsSubmitting(false);
+      setSubmittingFor(null);
+    }
+  };
+
+  const handleGiveBonusTickets = async (recipient) => {
+    if (!effectiveUid || !profile) {
+      showToast("Your profile isn't fully loaded yet. Please wait a moment and try again.");
+      return;
+    }
+    setIsSubmitting(true);
+    setSubmittingFor(recipient);
+    try {
+      const ticketsToCreate = Array.from({ length: 5 }, () => ({
+        teacherId: user.uid,
+        teacherName: profile.name,
+        recipient,
+        recipientType: 'student',
+        reason: 'Responsible',
+        timestamp: serverTimestamp()
+      }));
+      await addDocsBatch('tickets', ticketsToCreate);
+      showToast(`🏆 Awarded 5 Responsible tickets to ${recipient} for Roadrunner of the Month!`);
+    } catch (e) {
+      console.error("Error saving bonus tickets:", e);
+      showToast(`Error saving Roadrunner of the Month tickets. Please try again.`);
     } finally {
       setIsSubmitting(false);
       setSubmittingFor(null);
@@ -12610,7 +12872,7 @@ function AdminDashboard({ tickets, students, profiles, showToast, user, effectiv
     const commaCount = (firstLine.match(/,/g) || []).length;
     const semiCount = (firstLine.match(/;/g) || []).length;
     const tabCount = (firstLine.match(/\t/g) || []).length;
-    
+
     let delimiter = ',';
     if (semiCount > commaCount && semiCount > tabCount) delimiter = ';';
     else if (tabCount > commaCount && tabCount > semiCount) delimiter = '\t';
@@ -12643,7 +12905,7 @@ function AdminDashboard({ tickets, students, profiles, showToast, user, effectiv
     for (let i = 1; i < rawLines.length; i++) {
       const parts = parseCSVLine(rawLines[i], delimiter);
       if (parts.length === 0 || (parts.length === 1 && !parts[0])) continue;
-      
+
       let name = '';
       if (nameIndex !== -1 && parts[nameIndex]) {
         name = parts[nameIndex].trim();
@@ -12659,13 +12921,13 @@ function AdminDashboard({ tickets, students, profiles, showToast, user, effectiv
 
       const homeroom = homeroomIndex !== -1 && parts[homeroomIndex] ? parts[homeroomIndex].trim() : '';
       const grade = gradeIndex !== -1 && parts[gradeIndex] ? parts[gradeIndex].trim() : 'N/A';
-      
+
       if (!name || !homeroom) {
         showToast(`Line ${i + 1} has missing name or homeroom.`);
         hasError = true;
         break;
       }
-      
+
       const cleanName = name.trim().replace(/\s+/g, ' ');
       parsedStudents.push({ name: cleanName, homeroom, grade: grade || 'N/A' });
     }
@@ -12741,7 +13003,7 @@ function AdminDashboard({ tickets, students, profiles, showToast, user, effectiv
 
   const unusedProfiles = useMemo(() =>
     profiles.filter(p => p.name && !p.linkedTo && getProfileTicketCount(p) === 0 && p.id !== effectiveUid && (p.email || '').toLowerCase() !== (profile?.email || '').toLowerCase()),
-  [profiles, teacherTicketCounts, effectiveUid, profile]);
+    [profiles, teacherTicketCounts, effectiveUid, profile]);
 
   const handleDeleteProfile = async (profileToDelete) => {
     setIsDeletingProfile(true);
@@ -12797,7 +13059,7 @@ function AdminDashboard({ tickets, students, profiles, showToast, user, effectiv
           </span>
         </div>
         {onRoleSwitch && (
-          <button 
+          <button
             type="button"
             onClick={onRoleSwitch}
             className="text-xs font-bold text-emerald-800 hover:text-emerald-950 underline flex items-center gap-1 min-h-[36px]"
@@ -13165,7 +13427,7 @@ function AdminDashboard({ tickets, students, profiles, showToast, user, effectiv
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
                   {studentsInClass.map(student => (
                     <StudentTicketCard key={student} student={student}
-                      onGiveTicket={handleGiveTicketDirect} isSubmitting={isSubmitting} submittingFor={submittingFor}
+                      onGiveTicket={handleGiveTicketDirect} onGiveBonusTickets={handleGiveBonusTickets} bonusLabel="🏆 Roadrunner of Month (+5)" isSubmitting={isSubmitting} submittingFor={submittingFor}
                       balances={balances} onSpend={(s, spendable) => setSpendData({ student: s, spendable })}
                       students={students} onEditStudent={onEditStudent} isAbsent={absentStudents.has(student)}
                       onToggleAbsent={() => onToggleAbsent(student)} tickets={tickets} teacherEmail={profile.email}
@@ -13175,7 +13437,20 @@ function AdminDashboard({ tickets, students, profiles, showToast, user, effectiv
               )}
             </>
           )}
-          {modalData && <GiveTicketModal data={modalData} onClose={() => setModalData(null)} onSelect={handleGiveTicket} isSubmitting={isSubmitting} />}
+          {modalData && (
+            <GiveTicketModal
+              data={modalData}
+              onClose={() => setModalData(null)}
+              onSelect={handleGiveTicket}
+              onQuickBonus={() => {
+                const target = modalData.recipient;
+                setModalData(null);
+                handleGiveBonusTickets(target);
+              }}
+              quickBonusLabel="🏆 Roadrunner of Month (+5 Responsible)"
+              isSubmitting={isSubmitting}
+            />
+          )}
         </div>
       ) : activeTab === 'overview' ? (
         <>
@@ -13210,6 +13485,67 @@ function AdminDashboard({ tickets, students, profiles, showToast, user, effectiv
               <div><div className="text-xs text-gray-500 font-medium">Students in Roster</div><div className="text-2xl font-black text-navy-950">{students.length}</div></div>
             </div>
           </div>
+
+          {/* --- SPENDABLE GOLDEN TICKETS BY GRADE LEVEL --- */}
+          {(() => {
+            const totalGradeSpendable = goldenByGrade.reduce((sum, g) => sum + g.spendable, 0);
+            const maxGradeSpendable = Math.max(1, ...goldenByGrade.map(g => g.spendable));
+            return (
+              <div className="bg-gradient-to-br from-amber-50 via-yellow-50/70 to-white rounded-3xl p-6 shadow-sm border border-amber-200 space-y-4 mt-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-amber-200/70 pb-3">
+                  <div className="flex items-center gap-3">
+                    <div className="p-2.5 bg-amber-100 rounded-2xl border border-amber-300 text-amber-700">
+                      <Star className="w-6 h-6 fill-amber-400" />
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <h2 className="text-lg font-black font-display tracking-tight text-amber-950">Spendable Golden Tickets by Grade Level</h2>
+                        <span className="bg-amber-200/80 text-amber-950 border border-amber-300 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
+                          {totalGradeSpendable} Total Spendable
+                        </span>
+                      </div>
+                      <p className="text-xs text-amber-800/80 mt-0.5">
+                        Total spendable golden tickets available across all homerooms in each grade level
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {goldenByGrade.length === 0 ? (
+                  <p className="text-xs text-amber-700 italic text-center py-4">No grade level golden ticket data yet.</p>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    {goldenByGrade.map(g => (
+                      <div key={g.grade} className="bg-white p-4 rounded-2xl border border-amber-200/80 shadow-2xs flex flex-col justify-between gap-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <div>
+                            <div className="text-sm font-extrabold text-navy-950">{g.grade}</div>
+                            <div className="text-[11px] text-gray-500">{g.classCount} {g.classCount === 1 ? 'class' : 'classes'}</div>
+                          </div>
+                          <div className="text-right">
+                            <span className="inline-flex items-center gap-1 bg-amber-100 text-amber-900 border border-amber-300 text-sm font-black px-2.5 py-1 rounded-xl">
+                              <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-600" />
+                              {g.spendable}
+                            </span>
+                          </div>
+                        </div>
+                        <div className="h-2 bg-amber-100 rounded-full overflow-hidden">
+                          <div
+                            className="h-full bg-gradient-to-r from-amber-400 to-yellow-500 rounded-full transition-all duration-500"
+                            style={{ width: `${(g.spendable / maxGradeSpendable) * 100}%` }}
+                          />
+                        </div>
+                        <div className="flex items-center justify-between text-[11px] text-gray-500 font-medium">
+                          <span>{g.earned} earned</span>
+                          <span>{g.spent} spent</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })()}
 
           {/* --- AVERAGE SPENDABLE TICKETS SECTION (NEAR TOP) --- */}
           <div className="bg-gradient-to-br from-emerald-900 via-teal-900 to-slate-900 text-white rounded-3xl p-6 shadow-xl border border-emerald-500/30 space-y-5 mt-6">
@@ -13395,13 +13731,13 @@ function AdminDashboard({ tickets, students, profiles, showToast, user, effectiv
                 <div className="text-xl font-black text-white truncate" title={(() => {
                   const m = {};
                   spending.forEach(s => { m[s.item || 'Reward'] = (m[s.item || 'Reward'] || 0) + Number(s.amount || 0); });
-                  const top = Object.entries(m).sort((a,b)=>b[1]-a[1])[0];
+                  const top = Object.entries(m).sort((a, b) => b[1] - a[1])[0];
                   return top ? `${top[0]} (${top[1]} tickets)` : 'None';
                 })()}>
                   {(() => {
                     const m = {};
                     spending.forEach(s => { m[s.item || 'Reward'] = (m[s.item || 'Reward'] || 0) + Number(s.amount || 0); });
-                    const top = Object.entries(m).sort((a,b)=>b[1]-a[1])[0];
+                    const top = Object.entries(m).sort((a, b) => b[1] - a[1])[0];
                     return top ? top[0] : 'None';
                   })()}
                 </div>
@@ -13487,7 +13823,7 @@ function AdminDashboard({ tickets, students, profiles, showToast, user, effectiv
               {(() => {
                 const studentCounts = {};
                 tickets.filter(t => t.recipientType === 'student').forEach(t => { studentCounts[t.recipient] = (studentCounts[t.recipient] || 0) + 1; });
-                
+
                 let list = Object.entries(studentCounts).map(([name, count]) => {
                   const sObj = students.find(s => s.name === name) || {};
                   return { name, count, grade: sObj.grade, homeroom: sObj.homeroom };
@@ -14099,7 +14435,7 @@ function AdminDashboard({ tickets, students, profiles, showToast, user, effectiv
                     </div>
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className={`text-xs font-black mr-1 ${count === 0 ? 'text-gray-400' : 'text-green-700'}`}>{count} ticket{count !== 1 ? 's' : ''}</span>
-                      
+
                       {onOpenTeacherTimeline && (
                         <button
                           type="button"
@@ -14161,12 +14497,12 @@ function AdminDashboard({ tickets, students, profiles, showToast, user, effectiv
 
           {/* Drag & Drop File Upload Zone */}
           <div className="border-2 border-dashed border-gray-300 hover:border-green-500 rounded-2xl p-8 text-center transition bg-slate-50/50 cursor-pointer relative group">
-            <input 
-              type="file" 
-              accept=".csv" 
+            <input
+              type="file"
+              accept=".csv"
               onChange={handleFileChange}
               disabled={isProcessing}
-              className="absolute inset-0 opacity-0 cursor-pointer" 
+              className="absolute inset-0 opacity-0 cursor-pointer"
             />
             <div className="flex flex-col items-center">
               <Upload className="w-10 h-10 text-gray-400 group-hover:text-green-600 transition mb-3" />
@@ -14342,7 +14678,20 @@ function AdminDashboard({ tickets, students, profiles, showToast, user, effectiv
           tickets={tickets}
         />
       )}
-      {modalData && <GiveTicketModal data={modalData} onClose={() => setModalData(null)} onSelect={handleGiveTicket} isSubmitting={isSubmitting} />}
+      {modalData && (
+        <GiveTicketModal
+          data={modalData}
+          onClose={() => setModalData(null)}
+          onSelect={handleGiveTicket}
+          onQuickBonus={() => {
+            const target = modalData.recipient;
+            setModalData(null);
+            handleGiveBonusTickets(target);
+          }}
+          quickBonusLabel="🏆 Roadrunner of Month (+5 Responsible)"
+          isSubmitting={isSubmitting}
+        />
+      )}
       {spendData && <SpendPointsModal student={spendData.student} spendable={spendData.spendable} onClose={() => setSpendData(null)} showToast={showToast} />}
       {spendGoldenData && (
         <SpendGoldenTicketsModal
@@ -14730,7 +15079,7 @@ function HelpModal({ onClose }) {
   );
 }
 
-function GiveTicketModal({ data, onClose, onSelect, isSubmitting }) {
+function GiveTicketModal({ data, onClose, onSelect, onQuickBonus, quickBonusLabel, isSubmitting }) {
   return (
     <div className="fixed inset-0 bg-gray-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden">
@@ -14751,6 +15100,17 @@ function GiveTicketModal({ data, onClose, onSelect, isSubmitting }) {
             <button disabled={isSubmitting} onClick={() => onSelect('Determined')} className="w-full py-4 px-6 bg-purple-50 hover:bg-purple-100 text-purple-700 rounded-xl font-bold text-lg border-2 border-purple-200 hover:border-purple-400 transition-all text-left flex justify-between disabled:opacity-50 disabled:cursor-not-allowed">
               {isSubmitting ? 'Saving...' : 'Determined'} <span className="text-purple-400">&#x1F525;</span>
             </button>
+            {data.type === 'student' && onQuickBonus && quickBonusLabel && (
+              <div className="pt-2 border-t border-gray-100">
+                <button
+                  disabled={isSubmitting}
+                  onClick={onQuickBonus}
+                  className="w-full py-3.5 px-5 bg-gradient-to-r from-amber-100 to-emerald-100 hover:from-amber-200 hover:to-emerald-200 text-emerald-950 rounded-xl font-extrabold text-sm border-2 border-amber-300 transition-all text-center flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shadow-xs"
+                >
+                  {isSubmitting ? 'Saving...' : quickBonusLabel}
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -14868,7 +15228,8 @@ function PrintableLoginCards({ students = [], onClose }) {
         </div>
 
         {/* CSS Print Styles */}
-        <style dangerouslySetInnerHTML={{__html: `
+        <style dangerouslySetInnerHTML={{
+          __html: `
           @media print {
             /* Hide the main app layouts completely to prevent height clipping and pagination blank space */
             #root > div > nav,
@@ -14907,12 +15268,11 @@ function PrintableLoginCards({ students = [], onClose }) {
                 <div className="absolute top-0 right-0 bg-brand-100 text-brand-700 font-black px-3 py-1 rounded-bl-xl text-[10px] tracking-wider print:border-l print:border-b print:border-brand-350 uppercase">
                   Student Ticket Portal
                 </div>
-                
+
                 <div>
                   <span className="text-xxs font-bold text-gray-400 uppercase tracking-widest block mb-1">Student Name</span>
-                  <h3 className={`font-black text-navy-950 leading-tight mb-3 break-words [overflow-wrap:anywhere] [word-break:break-word] ${
-                    (student.name || '').length > 22 ? 'text-sm' : (student.name || '').length > 15 ? 'text-base' : 'text-lg'
-                  }`}>
+                  <h3 className={`font-black text-navy-950 leading-tight mb-3 break-words [overflow-wrap:anywhere] [word-break:break-word] ${(student.name || '').length > 22 ? 'text-sm' : (student.name || '').length > 15 ? 'text-base' : 'text-lg'
+                    }`}>
                     {student.name}
                   </h3>
                 </div>

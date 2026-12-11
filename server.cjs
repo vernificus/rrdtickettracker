@@ -2010,7 +2010,21 @@ app.post('/api/raffle/winners', authMiddleware, async (req, res) => {
     };
 
     await db.appendRow('RaffleWinners', ['Id', 'WinnerName', 'WinnerType', 'Homeroom', 'Grade', 'TicketCount', 'DrawnByEmail', 'DrawnByName', 'Scope', 'Timestamp'], newRecord);
-    res.json(newRecord);
+
+    if (newRecord.winnerType === 'student') {
+      const bonusTickets = Array.from({ length: 5 }, (_, idx) => ({
+        id: `raffle-${id}-${idx + 1}`,
+        teacherEmail: req.user.email,
+        teacherName: req.user.name,
+        recipient: newRecord.winnerName,
+        recipientType: 'student',
+        reason: 'Responsible',
+        timestamp
+      }));
+      await db.appendRows('Tickets', ['Id', 'TeacherEmail', 'TeacherName', 'Recipient', 'RecipientType', 'Reason', 'Timestamp'], bonusTickets);
+    }
+
+    res.json({ ...newRecord, bonusTicketsAwarded: newRecord.winnerType === 'student' ? 5 : 0 });
   } catch (err) {
     console.error("Error recording raffle winner:", err);
     res.status(500).json({ message: 'Failed to record raffle winner' });
@@ -2032,6 +2046,24 @@ app.delete('/api/raffle/winners/:id', authMiddleware, async (req, res) => {
     }
 
     await db.deleteRow('RaffleWinners', record._rowNum);
+
+    if (record.winnerType === 'student') {
+      try {
+        const tickets = await db.getRows('Tickets');
+        const bonusPrefix = `raffle-${winnerId}-`;
+        const matchingTickets = tickets
+          .filter(t => typeof t.id === 'string' && t.id.startsWith(bonusPrefix))
+          .sort((a, b) => (b._rowNum || 0) - (a._rowNum || 0));
+        for (const t of matchingTickets) {
+          if (t._rowNum) {
+            await db.deleteRow('Tickets', t._rowNum);
+          }
+        }
+      } catch (ticketErr) {
+        console.error("Warning: failed to remove raffle bonus tickets during undo:", ticketErr);
+      }
+    }
+
     res.json({ success: true, message: 'Raffle winner record deleted.' });
   } catch (err) {
     console.error("Error deleting raffle winner record:", err);
